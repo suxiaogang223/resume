@@ -108,9 +108,8 @@
           <p>成都</p>
           <ul class="list">
             <li>负责 Doris 在 Hive/Iceberg/Paimon/Hudi 场景下的能力建设和兼容性问题处理。</li>
-            <li>实现 Iceberg procedure 执行框架，并在此基础上落地 rewrite_data_files 等表治理能力。</li>
-            <li>完成 Iceberg/Paimon system table 查询能力建设，并持续完善回归测试。</li>
-            <li>持续推进数据湖查询性能优化，包括 manifest 缓存、count pushdown、Paimon deletion vector 原生查询与动态分区裁剪。</li>
+            <li>参与 Doris Paimon 表 JNI 与 paimon-rust 写入能力开发及相关兼容性问题修复。</li>
+            <li>实现 Iceberg 表治理、Iceberg/Paimon 系统表查询，持续推进元数据缓存、聚合下推及分区裁剪优化。</li>
           </ul>
         </article>
         <article class="entry">
@@ -129,6 +128,18 @@
 
       <section class="section" id="zh-projects">
         <h2>核心项目</h2>
+        <article class="entry">
+          <div class="entry__head">
+            <h3>Paimon 写入实现</h3>
+            <span>2026.07 - 至今</span>
+          </div>
+          <ul class="list">
+            <li>参与 Doris Paimon 表 JNI 与 paimon-rust 写入实现，涉及 INSERT/OVERWRITE 写入流程及与现有事务提交链路的衔接。</li>
+            <li>补充写入相关测试、处理兼容性问题，并参与 paimon-rust 写入相关接口的完善。</li>
+            <li>相关 PR：<a href="https://github.com/apache/doris/pull/67395" target="_blank" rel="noreferrer">Doris #67395</a> / <a href="https://github.com/apache/doris/pull/66685" target="_blank" rel="noreferrer">#66685</a> / <a href="https://github.com/apache/doris/pull/66810" target="_blank" rel="noreferrer">#66810</a> / <a href="https://github.com/apache/doris/pull/69886" target="_blank" rel="noreferrer">#69886</a></li>
+          </ul>
+        </article>
+
         <article class="entry">
           <div class="entry__head">
             <h3>Iceberg 表治理能力建设（procedure + rewrite_data_files）</h3>
@@ -177,10 +188,8 @@
             <span>2025.07 - 至今</span>
           </div>
           <ul class="list">
-            <li>针对 Iceberg 查询链路做性能优化，引入并迭代 manifest 级缓存，减少元数据读取和解析开销。</li>
-            <li>在 Iceberg/Paimon 查询路径优化 count pushdown，减少不必要的数据读取与计算开销。</li>
-            <li>支持 Paimon 表的 deletion vector 原生查询，优化查询性能。</li>
-            <li>实现数据湖场景下的动态分区裁剪能力，减少无效分区扫描，提升查询性能。</li>
+            <li>优化 Iceberg manifest 缓存与 Iceberg/Paimon count 下推，减少元数据读取、解析及不必要计算。</li>
+            <li>支持 Paimon deletion vector 原生查询与数据湖动态分区裁剪，减少无效扫描。</li>
             <li>
               相关 PR：
               <a href="https://github.com/apache/doris/pull/59056" target="_blank" rel="noreferrer">#59056</a>
@@ -201,7 +210,6 @@
           <li>主力语言 C++/Java，业余使用 Rust 开发一些数据湖相关的开源项目，熟悉数据库内核开发。</li>
           <li>熟悉 Iceberg、Paimon、Hudi、Hive 等数据湖格式与元数据模型，具备多目录（Multi-Catalog）开发实践。</li>
           <li>熟悉 ORC、Parquet、Arrow 等开放文件格式，并参与相关开发。</li>
-          <li>具备元数据缓存、分区裁剪、文件切分与小文件治理等性能优化实践的经验。</li>
           <li>开源贡献：Apache Doris Committer；同时向 Apache ORC、Apache Hudi、paimon-cpp 等上游项目反馈并提交代码。</li>
         </ul>
       </section>
@@ -306,6 +314,7 @@
           <p>Chengdu</p>
           <ul class="list">
             <li>Responsible for capability development and compatibility fixes for Doris in Hive/Iceberg/Paimon/Hudi scenarios.</li>
+            <li>Contributed to Doris Paimon table writes through JNI and paimon-rust, including related compatibility fixes.</li>
             <li>Built an Iceberg procedure execution framework and implemented table-maintenance capabilities such as rewrite_data_files on top of it.</li>
             <li>Delivered Iceberg/Paimon system table query support and continuously improved regression coverage.</li>
             <li>Continuously optimized data lake query performance, including manifest cache, count pushdown, native Paimon deletion vector queries, and dynamic partition pruning.</li>
@@ -327,6 +336,18 @@
 
       <section class="section" id="en-projects">
         <h2>Key Projects</h2>
+        <article class="entry">
+          <div class="entry__head">
+            <h3>Paimon Write Implementation</h3>
+            <span>2026.07 - Present</span>
+          </div>
+          <ul class="list">
+            <li>Contributed to Doris Paimon writes through JNI and paimon-rust, including INSERT/OVERWRITE and integration with the existing transaction commit path.</li>
+            <li>Added write-related tests, addressed compatibility issues, and contributed to write interfaces in paimon-rust.</li>
+            <li>PRs: <a href="https://github.com/apache/doris/pull/67395" target="_blank" rel="noreferrer">Doris #67395</a> / <a href="https://github.com/apache/doris/pull/66685" target="_blank" rel="noreferrer">#66685</a> / <a href="https://github.com/apache/doris/pull/66810" target="_blank" rel="noreferrer">#66810</a> / <a href="https://github.com/apache/doris/pull/69886" target="_blank" rel="noreferrer">#69886</a></li>
+          </ul>
+        </article>
+
         <article class="entry">
           <div class="entry__head">
             <h3>Iceberg Table Maintenance (procedure + rewrite_data_files)</h3>
